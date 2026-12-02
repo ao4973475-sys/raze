@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAZE — Street Wear</title>
+<meta name="description" content="RAZE streetwear store - ملابس شبابية عصرية">
+<meta property="og:title" content="RAZE — Street Wear">
+<meta property="og:description" content="ستريت وير للشباب | Bold streetwear for the new generation">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Cinematic loader -->
+<div id="loader">
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div class="loader-center">
+    <img src="assets/logo.svg" alt="RAZE logo" class="loader-logo">
+    <div class="loader-text">RAZE</div>
+    <div class="loader-line"><span></span></div>
+  </div>
+</div>
+
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="scroll-progress" id="progress"></div>
+
+<!-- Header -->
+<header id="header">
+  <a href="#home" class="brand">
+    <img src="assets/logo.svg" alt="RAZE" class="brand-logo">
+    <span>RAZE</span>
+  </a>
+  <nav id="nav">
+    <a href="#home" data-i18n="nav_home">الرئيسية</a>
+    <a href="#shop" data-i18n="nav_shop">المتجر</a>
+    <a href="#lookbook" data-i18n="nav_look">لوك بوك</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" id="searchBtn" aria-label="search">🔍</button>
+    <button class="icon-btn" id="themeBtn" aria-label="theme">🌙</button>
+    <button class="icon-btn lang" id="langBtn" aria-label="language">EN</button>
+    <button class="icon-btn" id="wishBtn" aria-label="wishlist">♡<b class="badge" id="wishCount">0</b></button>
+    <button class="icon-btn" id="cartBtn" aria-label="cart">🛍<b class="badge" id="cartCount">0</b></button>
+    <button class="icon-btn burger" id="burger" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow reveal" data-i18n="hero_eyebrow">كولكشن شتاء 2026</p>
+    <h1 class="hero-title">
+      <span class="line"><span data-i18n="hero_l1">اِلبس</span></span>
+      <span class="line"><span class="outline" data-i18n="hero_l2">شخصيتك</span></span>
+    </h1>
+    <p class="hero-sub reveal" data-i18n="hero_sub">ستريت وير للشباب بتصميمات جريئة وجودة تستاهل.</p>
+    <div class="hero-cta reveal">
+      <a href="#shop" class="btn primary magnetic" data-i18n="hero_cta">تسوق الآن</a>
+      <a href="#lookbook" class="btn ghost magnetic" data-i18n="hero_cta2">شوف اللوك بوك</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stat reveal"><b data-count="25000">0</b><span data-i18n="st1">عميل سعيد</span></div>
+  <div class="stat reveal"><b data-count="120">0</b><span data-i18n="st2">تصميم حصري</span></div>
+  <div class="stat reveal"><b data-count="27">0</b><span data-i18n="st3">محافظة نوصل لها</span></div>
+  <div class="stat reveal"><b data-count="4">0</b><span data-i18n="st4">أيام وتوصلك</span></div>
+</section>
+
+<!-- Shop -->
+<section id="shop" class="section">
+  <div class="section-head reveal">
+    <h2 data-i18n="shop_title">المتجر</h2>
+    <p data-i18n="shop_sub">اختار اللي يعجبك وضيفه للسلة.</p>
+  </div>
+  <div class="toolbar reveal">
+    <div class="filters" id="filters"></div>
+    <select id="sort" aria-label="sort">
+      <option value="def" data-i18n="s_def">الترتيب الافتراضي</option>
+      <option value="low" data-i18n="s_low">السعر: الأقل</option>
+      <option value="high" data-i18n="s_high">السعر: الأعلى</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden data-i18n="empty">مفيش منتجات مطابقة.</p>
+</section>
+
+<!-- Lookbook -->
+<section id="lookbook" class="section look">
+  <div class="section-head reveal">
+    <h2 data-i18n="look_title">لوك بوك</h2>
+    <p data-i18n="look_sub">الشارع هو المنصة.</p>
+  </div>
+  <div class="look-grid">
+    <figure class="reveal tall"><img data-img="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=900&q=80" alt="lookbook 1"></figure>
+    <figure class="reveal"><img data-img="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80" alt="lookbook 2"></figure>
+    <figure class="reveal"><img data-img="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="lookbook 3"></figure>
+    <figure class="reveal wide"><img data-img="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1400&q=80" alt="lookbook 4"></figure>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="feat reveal"><i>🚚</i><h4 data-i18n="f1t">شحن سريع</h4><p data-i18n="f1d">توصيل لحد باب البيت.</p></div>
+  <div class="feat reveal"><i>↩️</i><h4 data-i18n="f2t">استبدال سهل</h4><p data-i18n="f2d">استبدال خلال 14 يوم.</p></div>
+  <div class="feat reveal"><i>💳</i><h4 data-i18n="f3t">دفع عند الاستلام</h4><p data-i18n="f3d">ادفع براحتك لما تستلم.</p></div>
+  <div class="feat reveal"><i>✨</i><h4 data-i18n="f4t">جودة مضمونة</h4><p data-i18n="f4d">خامات مختارة بعناية.</p></div>
+</section>
+
+<!-- Newsletter / contact -->
+<section id="contact" class="section contact">
+  <div class="section-head reveal">
+    <h2 data-i18n="c_title">خليك على تواصل</h2>
+    <p data-i18n="c_sub">اشترك واحصل على خصم 10% على أول طلب.</p>
+  </div>
+  <form id="newsletter" class="news reveal">
+    <input type="email" required id="email" data-i18n-ph="c_ph" placeholder="بريدك الإلكتروني">
+    <button class="btn primary" type="submit" data-i18n="c_btn">اشترك</button>
+  </form>
+</section>
+
+<footer>
+  <div class="foot-brand"><img src="assets/logo.svg" alt="" width="36"> <b>RAZE</b></div>
+  <p>© 2026 RAZE. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+</footer>
+
+<!-- Search overlay -->
+<div class="overlay" id="searchOverlay">
+  <button class="close" data-close>✕</button>
+  <input type="text" id="searchInput" data-i18n-ph="search_ph" placeholder="ابحث عن منتج...">
+</div>
+
+<!-- Product modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" data-close>✕</button>
+    <div class="modal-img"><img id="mImg" alt=""></div>
+    <div class="modal-info">
+      <span class="tag" id="mCat"></span>
+      <h3 id="mName"></h3>
+      <div class="price"><b id="mPrice"></b> <s id="mOld"></s></div>
+      <p id="mDesc"></p>
+      <div class="opt"><label data-i18n="color">اللون</label><div class="colors" id="mColors"></div></div>
+      <div class="opt"><label data-i18n="size">المقاس</label><div class="sizes" id="mSizes"></div></div>
+      <button class="btn primary full" id="mAdd" data-i18n="add">أضف للسلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3 data-i18n="cart_title">سلة التسوق</h3><button class="close" data-close>✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="row"><span data-i18n="total">الإجمالي</span><b id="cartTotal">0</b></div>
+    <button class="btn primary full" id="checkout" data-i18n="checkout">إتمام الطلب عبر واتساب</button>
+  </div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
